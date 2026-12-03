@@ -1,0 +1,16 @@
+name: Kraken demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  kraken:
+    uses: LucasRambert4/kraken/.github/workflows/kraken.yml@0a33cec2feb366acc488a1d653a097618e6ea828
+    secrets:
+      KRAKEN_DEPLOY_KEY: ${{ secrets.KRAKEN_DEPLOY_KEY }}
